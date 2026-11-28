@@ -29,7 +29,7 @@
     background-color: #0e0606;
     color: #fff;
     min-height: 100vh;
-    padding-bottom: 170px;
+    padding-bottom: 205px;
     background-image: linear-gradient(180deg, rgba(14, 6, 6, 0.72), rgba(14, 6, 6, 0.9)),
                       url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80');
     background-size: cover;
@@ -165,6 +165,45 @@
     text-decoration: none;
     background: rgba(139, 0, 0, 0.75);
     border: 1px solid var(--border);
+  }
+
+  /* بانر العروض للزبائن */
+  .offers-wrap {
+    max-width: 780px;
+    margin: 12px auto 0;
+    padding: 0 14px;
+  }
+
+  .offer-banner {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(35, 10, 10, 0.95));
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+  }
+
+  .offer-img {
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    flex-shrink: 0;
+  }
+
+  .offer-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #140800;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-bottom: 4px;
   }
 
   .prompt-box {
@@ -363,18 +402,18 @@
 
   .cart-bar {
     position: fixed;
-    bottom: 58px;
+    bottom: 52px;
     left: 12px;
     right: 12px;
     max-width: 756px;
     margin: 0 auto;
-    background: rgba(24, 7, 7, 0.96);
+    background: rgba(24, 7, 7, 0.97);
     border: 1.5px solid var(--gold);
     border-radius: 16px;
-    padding: 11px 13px;
+    padding: 10px 12px;
     z-index: 999;
     display: none;
-    box-shadow: 0 8px 26px rgba(0,0,0,0.85);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.88);
   }
 
   .cart-bar.show {
@@ -385,7 +424,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .cart-view-btn {
@@ -402,28 +441,29 @@
   .cart-inputs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-bottom: 7px;
   }
 
   .cart-inputs input {
-    padding: 8px 10px;
+    width: 100%;
+    padding: 7px 9px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.08);
     color: #fff;
-    font-size: 12.5px;
+    font-size: 12px;
     outline: none;
   }
 
   .wa-send {
     width: 100%;
-    padding: 10px;
+    padding: 9px;
     border: none;
     border-radius: 12px;
     background: linear-gradient(135deg, #25d366, #128c7e);
     color: #fff;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 900;
     cursor: pointer;
   }
@@ -499,7 +539,7 @@
     font-weight: 700;
   }
 
-  .field input, .field select {
+  .field input, .field select, .field textarea {
     width: 100%;
     padding: 8px 10px;
     border-radius: 10px;
@@ -548,21 +588,21 @@
   }
 
   .adm-tabs {
-    display: flex;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
     margin-bottom: 12px;
     border-bottom: 1px solid var(--border);
     padding-bottom: 8px;
   }
 
   .adm-tab {
-    flex: 1;
-    padding: 7px;
+    padding: 7px 4px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.05);
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
   }
@@ -607,6 +647,9 @@
   </div>
 </header>
 
+<!-- قسم عرض العروض النشطة للزبائن -->
+<div class="offers-wrap" id="offersDisplay"></div>
+
 <div class="prompt-box" id="promptBox">
   <div style="font-size:17px;font-weight:900;color:var(--gold);margin-bottom:6px;">&#1575;&#1582;&#1578;&#1585; &#1575;&#1604;&#1601;&#1585;&#1593; &#1604;&#1601;&#1578;&#1581; &#1575;&#1604;&#1602;&#1575;&#1574;&#1605;&#1577;</div>
   <p style="font-size:13px;color:var(--muted);">&#1575;&#1590;&#1594;&#1591; &#1593;&#1604;&#1609; &#1601;&#1585;&#1593; &#1605;&#1610;&#1583;&#1575;&#1606; &#1571;&#1576;&#1608; &#1581;&#1588;&#1610;&#1588; &#1571;&#1608; &#1601;&#1585;&#1593; &#1575;&#1604;&#1576;&#1606;&#1583;&#1585; &#1604;&#1593;&#1585;&#1590; &#1602;&#1575;&#1574;&#1605;&#1577; &#1575;&#1604;&#1591;&#1593;&#1575;&#1605;.</p>
@@ -625,14 +668,17 @@
   </main>
 </div>
 
+<!-- شريط السلة وبيانات العميل ورقم الترابيزة -->
 <div class="cart-bar" id="cartBar">
   <div class="cart-head">
     <button class="cart-view-btn" onclick="openCart()">&#128722; &#1575;&#1604;&#1587;&#1604;&#1577; (<span id="cCount">0</span>)</button>
     <div style="font-size:15px;font-weight:900;">&#1575;&#1604;&#1573;&#1580;&#1605;&#1575;&#1604;&#1610;: <span id="cTotal" style="color:var(--gold);">0</span> &#1580;.&#1605;</div>
   </div>
   <div class="cart-inputs">
-    <input type="text" id="cAddr" placeholder="&#1575;&#1604;&#1593;&#1606;&#1608;&#1575;&#1606; (&#1573;&#1580;&#1576;&#1575;&#1585;&#1610;) *">
-    <input type="tel" id="cPhone" placeholder="&#1585;&#1602;&#1605; &#1575;&#1604;&#1605;&#1608;&#1576;&#1575;&#1610;&#1604; (&#1573;&#1580;&#1576;&#1575;&#1585;&#1610;) *">
+    <input type="text" id="cName" placeholder="&#1575;&#1604;&#1575;&#1587;&#1605; *">
+    <input type="tel" id="cPhone" placeholder="&#1585;&#1602;&#1605; &#1575;&#1604;&#1578;&#1604;&#1610;&#1601;&#1608;&#1606; *">
+    <input type="text" id="cAddr" placeholder="&#1575;&#1604;&#1593;&#1606;&#1608;&#1575;&#1606; (&#1604;&#1604;&#1583;&#1604;&#1610;&#1601;&#1585;&#1610;)">
+    <input type="text" id="cTable" placeholder="&#1585;&#1602;&#1605; &#1575;&#1604;&#1578;&#1585;&#1575;&#1576;&#1610;&#1586;&#1577; (&#1604;&#1604;&#1589;&#1575;&#1604;&#1577;)">
   </div>
   <button class="wa-send" onclick="sendWA()">&#128242; &#1573;&#1585;&#1587;&#1575;&#1604; &#1575;&#1604;&#1591;&#1604;&#1576; &#1608;&#1575;&#1578;&#1587;&#1575;&#1576; &#1573;&#1604;&#1609; (<span id="waBranch"></span>)</button>
 </div>
@@ -643,7 +689,7 @@
     <img id="mImg" src="" alt="" style="width:100%;height:155px;object-fit:cover;border-radius:12px;margin-bottom:10px;">
     <div id="mTitle" style="font-size:18px;font-weight:900;color:var(--gold);"></div>
     <div id="mDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;"></div>
-    <div style="font-size:13px;font-weight:800;margin-bottom:6px;">&#1575;&#1604;&#1581;&#1580;&#1605; / &#1575;&#1604;&#1606;&#1608;&#1593;:</div>
+    <div style="font-size:13px;font-weight:800;margin-bottom:6px;">&#1575;&#1604;&#1608;&#1586;&#1606; / &#1575;&#1604;&#1581;&#1580;&#1605;:</div>
     <div id="mSizes"></div>
     <div style="font-size:13px;font-weight:800;margin:10px 0 6px;">&#1573;&#1590;&#1575;&#1601;&#1575;&#1578;:</div>
     <div id="mExtras"></div>
@@ -666,16 +712,17 @@
   </div>
 </div>
 
-<!-- لوحة الإدارة المطورة -->
+<!-- لوحة الإدارة المطورة (أصناف + إضافة + عروض + إعدادات) -->
 <div class="overlay" id="adminModal">
   <div class="modal">
     <button class="close-btn" onclick="closeMod('adminModal')">&times;</button>
-    <div style="font-size:18px;font-weight:900;color:var(--gold);margin-bottom:10px;">&#9881;&#65039; &#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1605;&#1610;&#1606;&#1610;&#1608; &#1608;&#1575;&#1604;&#1571;&#1587;&#1593;&#1575;&#1585;</div>
+    <div style="font-size:18px;font-weight:900;color:var(--gold);margin-bottom:10px;">&#9881;&#65039; &#1573;&#1583;&#1575;&#1585;&#1577; &#1605;&#1591;&#1593;&#1605; &#1575;&#1604;&#1581;&#1576;&#1575;&#1610;&#1576;</div>
     
     <div class="adm-tabs">
-      <button class="adm-tab active" id="tabEditBtn" onclick="switchAdmTab('edit')">&#9998; &#1578;&#1593;&#1583;&#1610;&#1604; / &#1581;&#1584;&#1601; &#1589;&#1606;&#1601;</button>
-      <button class="adm-tab" id="tabAddBtn" onclick="switchAdmTab('add')">&#10133; &#1573;&#1590;&#1575;&#1601;&#1577; &#1589;&#1606;&#1601; &#1580;&#1583;&#1610;&#1583;</button>
-      <button class="adm-tab" id="tabSetBtn" onclick="switchAdmTab('set')">&#128295; &#1575;&#1604;&#1573;&#1593;&#1583;&#1575;&#1583;&#1575;&#1578;</button>
+      <button class="adm-tab active" id="tabEditBtn" onclick="switchAdmTab('edit')">&#9998; &#1575;&#1604;&#1571;&#1589;&#1606;&#1575;&#1601;</button>
+      <button class="adm-tab" id="tabAddBtn" onclick="switchAdmTab('add')">&#10133; &#1589;&#1606;&#1601; &#1580;&#1583;&#1610;&#1583;</button>
+      <button class="adm-tab" id="tabOffBtn" onclick="switchAdmTab('off')">&#128293; &#1575;&#1604;&#1593;&#1585;&#1608;&#1590;</button>
+      <button class="adm-tab" id="tabSetBtn" onclick="switchAdmTab('set')">&#128295; &#1573;&#1593;&#1583;&#1575;&#1583;&#1575;&#1578;</button>
     </div>
 
     <!-- تبويب تعديل أو حذف صنف -->
@@ -698,9 +745,9 @@
           <input type="text" id="edDesc">
         </div>
         <div class="field">
-          <label>&#1575;&#1604;&#1571;&#1581;&#1580;&#1575;&#1605; &#1608;&#1575;&#1604;&#1571;&#1587;&#1593;&#1575;&#1585; (&#1575;&#1604;&#1587;&#1593;&#1585; 0 = &#1581;&#1587;&#1576; &#1575;&#1604;&#1608;&#1586;&#1606;):</label>
+          <label>&#1575;&#1604;&#1571;&#1608;&#1586;&#1575;&#1606; / &#1575;&#1604;&#1571;&#1581;&#1580;&#1575;&#1605; &#1608;&#1575;&#1604;&#1571;&#1587;&#1593;&#1575;&#1585;:</label>
           <div id="edSizesList"></div>
-          <button type="button" class="branch-btn" style="font-size:11px; padding:4px 10px;" onclick="addEdSizeRow()">+ &#1573;&#1590;&#1575;&#1601;&#1577; &#1581;&#1580;&#1605; &#1570;&#1582;&#1585;</button>
+          <button type="button" class="branch-btn" style="font-size:11px; padding:4px 10px;" onclick="addEdSizeRow()">+ &#1573;&#1590;&#1575;&#1601;&#1577; &#1608;&#1586;&#1606; / &#1581;&#1580;&#1605; &#1570;&#1582;&#1585;</button>
         </div>
         <div class="field">
           <label><input type="checkbox" id="edPop" style="width:auto; margin-left:6px;"> &#1578;&#1605;&#1610;&#1610;&#1586; &#1603;&#1600; "&#1575;&#1604;&#1571;&#1603;&#1579;&#1585; &#1591;&#1604;&#1576;&#1575;&#164b;"</label>
@@ -724,7 +771,7 @@
       </div>
       <div class="field">
         <label>&#1575;&#1587;&#1605; &#1575;&#1604;&#1589;&#1606;&#1601; &#1575;&#1604;&#1580;&#1583;&#1610;&#1583;:</label>
-        <input type="text" id="addName" placeholder="&#1605;&#1579;&#1575;&#1604;: &#1603;&#1610;&#1604;&#1608; &#1603;&#1576;&#1575;&#1576; &#1590;&#1575;&#1606;&#1610;">
+        <input type="text" id="addName" placeholder="&#1605;&#1579;&#1575;&#1604;: &#1603;&#1576;&#1575;&#1576; &#1590;&#1575;&#1606;&#1610;">
       </div>
       <div class="field">
         <label>&#1575;&#1604;&#1608;&#1589;&#1601;:</label>
@@ -748,7 +795,40 @@
       <button class="btn-gold" onclick="addNewItem()">&#10133; &#1573;&#1590;&#1575;&#1601;&#1577; &#1575;&#1604;&#1589;&#1606;&#1601; &#1604;&#1604;&#1605;&#1610;&#1606;&#1610;&#1608;</button>
     </div>
 
-    <!-- تبويب الإعدادات العامة -->
+    <!-- تبويب إدارة العروض -->
+    <div id="admSecOff" style="display:none;">
+      <div class="field">
+        <label>&#1593;&#1606;&#1608;&#1575;&#1606; &#1575;&#1604;&#1593;&#1585;&#1590;:</label>
+        <input type="text" id="offTitle" placeholder="&#1605;&#1579;&#1575;&#1604;: &#1593;&#1585;&#1590; &#1575;&#1604;&#1608;&#1610;&#1603; &#1573;&#1606;&#1583; &#1605;&#1606; &#1575;&#1604;&#1581;&#1576;&#1575;&#1610;&#1576;">
+      </div>
+      <div class="field">
+        <label>&#1578;&#1601;&#1575;&#1589;&#1610;&#1604; &#1575;&#1604;&#1593;&#1585;&#1590;:</label>
+        <textarea id="offDesc" rows="2" placeholder="&#1575;&#1603;&#1578;&#1576; &#1578;&#1601;&#1575;&#1589;&#1610;&#1604; &#1575;&#1604;&#1593;&#1585;&#1590; &#1608;&#1588;&#1585;&#1608;&#1591;&#1607;..."></textarea>
+      </div>
+      <div class="field">
+        <label>&#1589;&#1608;&#1585;&#1577; &#1575;&#1604;&#1593;&#1585;&#1590; (&#1605;&#1606; &#1580;&#1607;&#1575;&#1586;&#1603; - &#1575;&#1582;&#1578;&#1610;&#1575;&#1585;&#1610;):</label>
+        <input type="file" accept="image/*" onchange="loadItemImg(event, 'off')">
+      </div>
+      <div class="field">
+        <label>&#1578;&#1575;&#1585;&#1610;&#1582; &#1608;&#1608;&#1602;&#1578; &#1576;&#1583;&#1575;&#1610;&#1577; &#1575;&#1604;&#1593;&#1585;&#1590;:</label>
+        <input type="datetime-local" id="offStart">
+      </div>
+      <div class="field">
+        <label>&#1578;&#1575;&#1585;&#1610;&#1582; &#1608;&#1608;&#1602;&#1578; &#1606;&#1607;&#1575;&#1610;&#1577; &#1575;&#1604;&#1593;&#1585;&#1590; (&#1610;&#1582;&#1578;&#1601;&#1610; &#1578;&#1604;&#1602;&#1575;&#1574;&#1610;&#1575;&#164b; &#1576;&#1593;&#1583;&#1607;):</label>
+        <input type="datetime-local" id="offEnd">
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="offActive" checked style="width:auto; margin-left:6px;"> &#1578;&#1601;&#1593;&#1610;&#1604; &#1575;&#1604;&#1593;&#1585;&#1590; &#1575;&#1604;&#1570;&#1606;</label>
+      </div>
+      <button class="btn-gold" onclick="addOffer()">&#10133; &#1581;&#1601;&#1592; &#1608;&#1573;&#1590;&#1575;&#1601;&#1577; &#1575;&#1604;&#1593;&#1585;&#1590;</button>
+
+      <div style="margin-top:14px; border-top:1px dashed var(--border); padding-top:10px;">
+        <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:6px;">&#1602;&#1575;&#1574;&#1605;&#1577; &#1575;&#1604;&#1593;&#1585;&#1608;&#1590; &#1575;&#1604;&#1605;&#1582;&#1586;&#1606;&#1577;:</div>
+        <div id="admOffersList"></div>
+      </div>
+    </div>
+
+    <!-- تبويب الإعدادات -->
     <div id="admSecSet" style="display:none;">
       <div class="field">
         <label>&#1589;&#1608;&#1585;&#1577; &#1582;&#1604;&#1601;&#1610;&#1577; &#1575;&#1604;&#1608;&#1575;&#1580;&#1607;&#1577; &#1575;&#1604;&#1593;&#1604;&#1608;&#1610;&#1577; (&#1605;&#1606; &#1580;&#1607;&#1575;&#1586;&#1603;)</label>
@@ -780,6 +860,7 @@
 const DB = {
   hdrBg: "",
   bgImg: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
+  offers: [],
   branches: [
     { name: "\u0641\u0631\u0639 \u0645\u064a\u062f\u0627\u0646 \u0623\u0628\u0648 \u062d\u0634\u064a\u0634", addr: "\u0645\u064a\u062f\u0627\u0646 \u0623\u0628\u0648 \u062d\u0634\u064a\u0634 \u0645\u062a\u0641\u0631\u0639 \u0645\u0646 \u0633\u0639\u062f \u0632\u063a\u0644\u0648\u0644 - \u0642\u0628\u0644 \u062d\u0644\u0642\u0629 \u0627\u0644\u0633\u0645\u0643 \u0627\u0644\u0642\u062f\u064a\u0645\u0629", wa: "201221120770", tel: "01221120770", land: "0402245395", map: "https://maps.google.com/?q=\u0645\u064a\u062f\u0627\u0646+\u0627\u0628\u0648+\u062d\u0634\u064a\u0634" },
     { name: "\u0641\u0631\u0639 \u0627\u0644\u0628\u0646\u062f\u0631", addr: "\u0634\u0627\u0631\u0639 \u0627\u0644\u0628\u062d\u0631 \u0627\u0644\u0628\u0646\u062f\u0631 - \u0628\u062c\u0648\u0627\u0631 \u0627\u0644\u0643\u0648\u0645\u0648\u0646\u064a \u062c\u0627\u0646\u0628\u064a \u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0623\u0647\u0644\u064a", wa: "201025431885", tel: "01025431885", land: "0402236969", map: "https://maps.google.com/?q=\u0634\u0627\u0631\u0639+\u0627\u0644\u0628\u062d\u0631+\u0627\u0644\u0628\u0646\u062f\u0631" }
@@ -793,6 +874,7 @@ const DB = {
   ],
   cats: [
     "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645",
+    "\u0631\u0643\u0646 \u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0643\u0628\u0627\u0628 \u0627\u0644\u062a\u0631\u0643\u064a",
     "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631",
     "\u0627\u0644\u0637\u0648\u0627\u062c\u0646",
     "\u0627\u0644\u0646\u0634\u0648\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u062d\u0627\u0634\u064a",
@@ -804,26 +886,35 @@ const DB = {
     "\u0627\u0644\u0634\u0648\u0631\u0628\u0629 \u0648\u0637\u0644\u0628\u0627\u062a \u062e\u0627\u0635\u0629"
   ],
   items: [
-    { id: 1, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0644\u062d\u0645\u0629 \u0648\u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a", desc: "\u0644\u062d\u0645 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a \u0639\u0644\u0649 \u0627\u0644\u0641\u062d\u0645 \u0645\u0639 \u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 920 }] },
-    { id: 2, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0645\u0634\u0643\u0644 \u0643\u0641\u062a\u0629 \u0642\u0644\u064a\u0644", desc: "\u0645\u0634\u0648\u064a\u0627\u062a \u0644\u062d\u0648\u0645 \u0645\u0634\u0643\u0644\u0629", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 980 }] },
-    { id: 3, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a", desc: "\u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a\u0629 \u0639\u0644\u0649 \u0627\u0644\u0641\u062d\u0645", pop: 1, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 880 }] },
-    { id: 4, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0644\u062d\u0645\u0629 \u0648\u0631\u064a\u0634 \u0633\u0627\u062f\u0629", desc: "\u0644\u062d\u0645\u0629 \u0648\u0631\u064a\u0634 \u0636\u0627\u0646\u064a \u0633\u0627\u062f\u0629", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1080 }] },
-    { id: 5, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0625\u0633\u062a\u064a\u0643", desc: "\u0634\u0631\u0627\u0626\u062d \u0625\u0633\u062a\u064a\u0643 \u0645\u0634\u0648\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1080 }] },
-    { id: 6, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0637\u0631\u0628 \u0645\u0634\u0648\u064a", desc: "\u0637\u0631\u0628 \u0645\u0634\u0648\u064a \u0639\u0644\u0649 \u0627\u0644\u0641\u062d\u0645", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1160 }] },
-    { id: 7, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0643\u0628\u062f\u0629 \u0636\u0627\u0646\u064a \u0648\u0643\u0644\u0627\u0648\u064a", desc: "\u0643\u0628\u062f\u0629 \u0636\u0627\u0646\u064a \u0648\u0643\u0644\u0627\u0648\u064a \u0645\u0634\u0648\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1160 }] },
-    { id: 8, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0643\u0628\u062f\u0629 \u0628\u062a\u0644\u0648", desc: "\u0643\u0628\u062f\u0629 \u0628\u062a\u0644\u0648 \u0645\u0634\u0648\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1160 }] },
-    { id: 9, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0643\u0628\u062f\u0629 \u0625\u0633\u0643\u0646\u062f\u0631\u0627\u0646\u064a", desc: "\u0643\u0628\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u0627\u0646\u064a", pop: 0, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1160 }] },
-    { id: 10, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0646\u064a\u0641\u0627", desc: "\u0644\u062d\u0645 \u0646\u064a\u0641\u0627 \u0645\u0634\u0648\u064a", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1080 }] },
-    { id: 11, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0631\u064a\u0634 \u0628\u062a\u0644\u0648", desc: "\u0631\u064a\u0634 \u0628\u062a\u0644\u0648 \u0645\u0634\u0648\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1160 }] },
-    { id: 12, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0633\u062c\u0642", desc: "\u0633\u062c\u0642 \u0628\u0644\u062f\u064a \u0645\u0634\u0648\u064a", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 920 }] },
-    { id: 13, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u064a\u0644\u0648 \u0645\u0645\u0628\u0627\u0631", desc: "\u0645\u0645\u0628\u0627\u0631 \u0645\u062d\u0634\u064a \u0648\u0645\u062d\u0645\u0631", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 340 }] },
-    { id: 14, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0637\u0627\u0634\u0629", desc: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0628\u0627\u0644\u0637\u0627\u0634\u0629", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 415 }] },
-    { id: 15, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a", desc: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 400 }] },
-    { id: 16, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0628\u0627\u0644\u0641\u062a\u0629", desc: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0645\u0639 \u0627\u0644\u0641\u062a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 440 }] },
-    { id: 17, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0628\u0627\u0644\u0637\u0627\u0634\u0629 \u0648\u0627\u0644\u062b\u0648\u0645", desc: "\u0645\u0648\u0632\u0629 \u0645\u0637\u0647\u0648\u0629 \u0628\u0627\u0644\u0637\u0627\u0634\u0629 \u0648\u0627\u0644\u062b\u0648\u0645", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 410 }] },
+    // مشويات اللحوم
+    { id: 1, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0644\u062d\u0645\u0629 \u0648\u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a", desc: "\u0644\u062d\u0645 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a \u0639\u0644\u0649 \u0627\u0644\u0641\u062d\u0645 \u0645\u0639 \u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 950 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 475 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 317 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 238 }] },
+    { id: 2, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0634\u0643\u0644 \u0643\u0641\u062a\u0629 \u0642\u0644\u064a\u0644", desc: "\u0645\u0634\u0648\u064a\u0627\u062a \u0644\u062d\u0648\u0645 \u0645\u0634\u0643\u0644\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1020 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 510 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 340 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 255 }] },
+    { id: 18, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u0628\u0627\u0628 \u0645\u0635\u0631\u064a \u0642\u0637\u0639 \u0639\u0644\u0649 \u0627\u0644\u0633\u064a\u062e \u0643\u0641\u062a\u0629 \u0642\u0644\u064a\u0644", desc: "\u0643\u0628\u0627\u0628 \u0645\u0635\u0631\u064a \u0642\u0637\u0639 \u0639\u0644\u0649 \u0627\u0644\u0633\u064a\u062e \u0645\u0639 \u0643\u0641\u062a\u0629 \u0642\u0644\u064a\u0644 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1080 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 540 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 360 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 270 }] },
+    { id: 3, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a", desc: "\u0643\u0641\u062a\u0629 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a\u0629 \u0639\u0644\u0649 \u0627\u0644\u0641\u062d\u0645 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 920 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 460 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 307 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 230 }] },
+    { id: 4, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0644\u062d\u0645\u0629 \u0648\u0631\u064a\u0634 \u0633\u0627\u062f\u0629", desc: "\u0644\u062d\u0645\u0629 \u0648\u0631\u064a\u0634 \u0636\u0627\u0646\u064a \u0633\u0627\u062f\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1140 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 570 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 380 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 285 }] },
+    { id: 5, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0625\u0633\u062a\u064a\u0643", desc: "\u0634\u0631\u0627\u0626\u062d \u0625\u0633\u062a\u064a\u0643 \u0645\u0634\u0648\u064a\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1140 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 570 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 380 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 285 }] },
+    { id: 6, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0637\u0631\u0628 \u0645\u0634\u0648\u064a", desc: "\u0637\u0631\u0628 \u0645\u0634\u0648\u064a \u0639\u0644\u0649 \u0627\u0644\u0641\u062d\u0645 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 7, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u0628\u062f\u0629 \u0636\u0627\u0646\u064a \u0648\u0643\u0644\u0627\u0648\u064a", desc: "\u0643\u0628\u062f\u0629 \u0636\u0627\u0646\u064a \u0648\u0643\u0644\u0627\u0648\u064a \u0645\u0634\u0648\u064a\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 8, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u0628\u062f\u0629 \u0628\u062a\u0644\u0648", desc: "\u0643\u0628\u062f\u0629 \u0628\u062a\u0644\u0648 \u0645\u0634\u0648\u064a\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 9, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0643\u0628\u062f\u0629 \u0625\u0633\u0643\u0646\u062f\u0631\u0627\u0646\u064a", desc: "\u0643\u0628\u062f\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u0627\u0646\u064a (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 10, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0646\u064a\u0641\u0627", desc: "\u0644\u062d\u0645 \u0646\u064a\u0641\u0627 \u0645\u0634\u0648\u064a (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1120 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 560 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 374 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 280 }] },
+    { id: 11, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0631\u064a\u0634 \u0628\u062a\u0644\u0648", desc: "\u0631\u064a\u0634 \u0628\u062a\u0644\u0648 \u0645\u0634\u0648\u064a\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 12, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0633\u062c\u0642", desc: "\u0633\u062c\u0642 \u0628\u0644\u062f\u064a \u0645\u0634\u0648\u064a (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 950 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 475 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 317 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 238 }] },
+    { id: 13, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0645\u0628\u0627\u0631", desc: "\u0645\u0645\u0628\u0627\u0631 \u0645\u062d\u0634\u064a \u0648\u0645\u062d\u0645\u0631 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 340 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 170 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 114 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 85 }] },
+    { id: 14, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0637\u0627\u0634\u0629", desc: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0628\u0627\u0644\u0637\u0627\u0634\u0629", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 435 }] },
+    { id: 15, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a", desc: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 420 }] },
+    { id: 16, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0628\u0627\u0644\u0641\u062a\u0629", desc: "\u0645\u0648\u0632\u0629 \u0636\u0627\u0646\u064a \u0645\u0639 \u0627\u0644\u0641\u062a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 460 }] },
+    { id: 17, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0644\u062d\u0648\u0645", name: "\u0645\u0648\u0632\u0629 \u0628\u0627\u0644\u0637\u0627\u0634\u0629 \u0648\u0627\u0644\u062b\u0648\u0645", desc: "\u0645\u0648\u0632\u0629 \u0645\u0637\u0647\u0648\u0629 \u0628\u0627\u0644\u0637\u0627\u0634\u0629 \u0648\u0627\u0644\u062b\u0648\u0645", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 430 }] },
 
-    { id: 21, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0643\u064a\u0644\u0648 \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642", desc: "\u0642\u0637\u0639 \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 \u0645\u0634\u0648\u064a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 480 }] },
-    { id: 22, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0643\u064a\u0644\u0648 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e", desc: "\u0643\u0641\u062a\u0629 \u062f\u062c\u0627\u062c \u0645\u0634\u0648\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 440 }] },
+    // ركن مشويات الكباب التركي
+    { id: 161, cat: "\u0631\u0643\u0646 \u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0643\u0628\u0627\u0628 \u0627\u0644\u062a\u0631\u0643\u064a", name: "\u0628\u0642\u0644\u0627\u0648\u0629", desc: "\u0645\u0634\u0648\u064a\u0627\u062a \u0643\u0628\u0627\u0628 \u062a\u0631\u0643\u064a \u0645\u0645\u064a\u0632\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 162, cat: "\u0631\u0643\u0646 \u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0643\u0628\u0627\u0628 \u0627\u0644\u062a\u0631\u0643\u064a", name: "\u0622\u064a\u0633 \u0643\u0631\u064a\u0645", desc: "\u0645\u0634\u0648\u064a\u0627\u062a \u0643\u0628\u0627\u0628 \u062a\u0631\u0643\u064a \u0645\u0645\u064a\u0632\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 163, cat: "\u0631\u0643\u0646 \u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0643\u0628\u0627\u0628 \u0627\u0644\u062a\u0631\u0643\u064a", name: "\u0628\u0633\u0628\u0648\u0633\u0629", desc: "\u0645\u0634\u0648\u064a\u0627\u062a \u0643\u0628\u0627\u0628 \u062a\u0631\u0643\u064a \u0645\u0645\u064a\u0632\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+    { id: 164, cat: "\u0631\u0643\u0646 \u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0643\u0628\u0627\u0628 \u0627\u0644\u062a\u0631\u0643\u064a", name: "\u0641\u0633\u062a\u0642\u0629", desc: "\u0645\u0634\u0648\u064a\u0627\u062a \u0643\u0628\u0627\u0628 \u062a\u0631\u0643\u064a \u0645\u0645\u064a\u0632\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 1200 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 600 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 400 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 300 }] },
+
+    // مشويات الطيور
+    { id: 21, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642", desc: "\u0642\u0637\u0639 \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 \u0645\u0634\u0648\u064a\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 1, img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 480 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 240 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 160 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 120 }] },
+    { id: 22, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e", desc: "\u0643\u0641\u062a\u0629 \u062f\u062c\u0627\u062c \u0645\u0634\u0648\u064a\u0629 (\u0643\u064a\u0644\u0648 / \u0646\u0635\u0641 / \u062a\u0644\u062a / \u0631\u0628\u0639)", pop: 0, img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u064a\u0644\u0648", p: 440 }, { n: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648", p: 220 }, { n: "\u062a\u0644\u062a \u0643\u064a\u0644\u0648", p: 147 }, { n: "\u0631\u0628\u0639 \u0643\u064a\u0644\u0648", p: 110 }] },
     { id: 23, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0646\u0635\u0641 \u0641\u0631\u062e\u0629 \u062a\u0631\u0643\u064a", desc: "\u0646\u0635\u0641 \u062f\u062c\u0627\u062c\u0629 \u0645\u0634\u0648\u064a\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u0631\u0643\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0646\u0635\u0641", p: 175 }] },
     { id: 24, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0646\u0635\u0641 \u0641\u0631\u062e\u0629 \u0645\u062e\u0644\u064a", desc: "\u0646\u0635\u0641 \u062f\u062c\u0627\u062c\u0629 \u0645\u062e\u0644\u064a\u0629 \u0645\u0634\u0648\u064a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0646\u0635\u0641", p: 170 }] },
     { id: 25, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0641\u0631\u062f \u062d\u0645\u0627\u0645 \u0645\u062d\u0634\u064a", desc: "\u062d\u0645\u0627\u0645 \u0628\u0644\u062f\u064a \u0645\u062d\u0634\u064a", pop: 1, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0641\u0631\u062f", p: 210 }] },
@@ -832,6 +923,7 @@ const DB = {
     { id: 28, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0641\u0631\u062e\u0629 \u0645\u062e\u0644\u064a\u0629 \u0645\u0634\u0648\u064a\u0629", desc: "\u062f\u062c\u0627\u062c\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u062e\u0644\u064a\u0629 \u0648\u0645\u0634\u0648\u064a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u0627\u0645\u0644\u0629", p: 340 }] },
     { id: 29, cat: "\u0645\u0634\u0648\u064a\u0627\u062a \u0627\u0644\u0637\u064a\u0648\u0631", name: "\u0641\u0631\u062e\u0629 \u062a\u0631\u0643\u064a \u0645\u0634\u0648\u064a\u0629", desc: "\u062f\u062c\u0627\u062c\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0634\u0648\u064a\u0629 \u0639\u0644\u0649 \u0627\u0644\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u0631\u0643\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u0627\u0645\u0644\u0629", p: 350 }] },
 
+    // الطواجن
     { id: 31, cat: "\u0627\u0644\u0637\u0648\u0627\u062c\u0646", name: "\u0637\u0627\u062c\u0646 \u0644\u0633\u0627\u0646 \u0639\u0635\u0641\u0648\u0631 \u0628\u0627\u0644\u0644\u062d\u0645\u0629", desc: "\u0644\u0633\u0627\u0646 \u0639\u0635\u0641\u0648\u0631 \u0645\u0637\u0647\u0648 \u0628\u0627\u0644\u0641\u0631\u0646 \u0645\u0639 \u0642\u0637\u0639 \u0627\u0644\u0644\u062d\u0645", pop: 0, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u063a\u064a\u0631", p: 160 }, { n: "\u0643\u0628\u064a\u0631", p: 240 }] },
     { id: 32, cat: "\u0627\u0644\u0637\u0648\u0627\u062c\u0646", name: "\u0637\u0627\u062c\u0646 \u062e\u0636\u0627\u0631 \u0645\u0634\u0643\u0644 \u0628\u0627\u0644\u0644\u062d\u0645\u0629", desc: "\u062a\u0634\u0643\u064a\u0644\u0629 \u062e\u0636\u0631\u0648\u0627\u062a \u0628\u0627\u0644\u0641\u0631\u0646 \u0645\u0639 \u0627\u0644\u0644\u062d\u0645", pop: 0, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u063a\u064a\u0631", p: 160 }, { n: "\u0643\u0628\u064a\u0631", p: 240 }] },
     { id: 33, cat: "\u0627\u0644\u0637\u0648\u0627\u062c\u0646", name: "\u0637\u0627\u062c\u0646 \u0628\u0637\u0627\u0637\u0633 \u0628\u0627\u0644\u0644\u062d\u0645\u0629", desc: "\u0628\u0637\u0627\u0637\u0633 \u0628\u0627\u0644\u0635\u0644\u0635\u0629 \u0648\u0627\u0644\u0644\u062d\u0645 \u0641\u064a \u0627\u0644\u0641\u0631\u0646", pop: 0, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u063a\u064a\u0631", p: 160 }, { n: "\u0643\u0628\u064a\u0631", p: 240 }] },
@@ -844,6 +936,7 @@ const DB = {
     { id: 40, cat: "\u0627\u0644\u0637\u0648\u0627\u062c\u0646", name: "\u0637\u0627\u062c\u0646 \u0627\u0644\u062d\u0628\u0627\u064a\u0628 \u0631\u064a\u0634 \u0628\u062a\u0644\u0648", desc: "\u0637\u0627\u062c\u0646 \u0645\u0645\u064a\u0632 \u0628\u0631\u064a\u0634 \u0627\u0644\u0628\u062a\u0644\u0648", pop: 1, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0627\u062c\u0646", p: 580 }] },
     { id: 41, cat: "\u0627\u0644\u0637\u0648\u0627\u062c\u0646", name: "\u0637\u0627\u062c\u0646 \u0643\u0648\u0627\u0631\u0639", desc: "\u0637\u0627\u062c\u0646 \u0643\u0648\u0627\u0631\u0639 \u0628\u0627\u0644\u0641\u0631\u0646", pop: 0, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0627\u062c\u0646", p: 270 }] },
 
+    // النشويات والمحاشي
     { id: 51, cat: "\u0627\u0644\u0646\u0634\u0648\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u062d\u0627\u0634\u064a", name: "\u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a \u0633\u0627\u062f\u0629", desc: "\u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a \u0645\u0637\u0647\u0648", pop: 0, img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 50 }] },
     { id: 52, cat: "\u0627\u0644\u0646\u0634\u0648\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u062d\u0627\u0634\u064a", name: "\u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u062e\u0644\u0637\u0629", desc: "\u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u062e\u0644\u0637\u0629 \u0627\u0644\u062e\u0627\u0635\u0629", pop: 1, img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 70 }] },
     { id: 53, cat: "\u0627\u0644\u0646\u0634\u0648\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u062d\u0627\u0634\u064a", name: "\u0645\u0643\u0631\u0648\u0646\u0629 \u0628\u0634\u0627\u0645\u064a\u0644", desc: "\u0637\u0627\u062c\u0646 \u0645\u0643\u0631\u0648\u0646\u0629 \u0628\u0627\u0644\u0628\u0634\u0627\u0645\u064a\u0644 \u0648\u0627\u0644\u0644\u062d\u0645 \u0627\u0644\u0645\u0641\u0631\u0648\u0645", pop: 1, img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0627\u062c\u0646", p: 100 }] },
@@ -859,27 +952,30 @@ const DB = {
     { id: 63, cat: "\u0627\u0644\u0646\u0634\u0648\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u062d\u0627\u0634\u064a", name: "\u0633\u0645\u0628\u0648\u0633\u0643 \u0645\u0634\u0643\u0644", desc: "\u062a\u0634\u0643\u064a\u0644\u0629 \u0633\u0645\u0628\u0648\u0633\u0643 \u0645\u062a\u0646\u0648\u0639\u0629", pop: 0, img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 75 }] },
     { id: 64, cat: "\u0627\u0644\u0646\u0634\u0648\u064a\u0627\u062a \u0648\u0627\u0644\u0645\u062d\u0627\u0634\u064a", name: "\u0633\u0645\u0628\u0648\u0633\u0643 \u062c\u0628\u0646\u0629", desc: "\u0633\u0645\u0628\u0648\u0633\u0643 \u0645\u062d\u0634\u0648\u0629 \u0628\u0627\u0644\u062c\u0628\u0646", pop: 0, img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 50 }] },
 
+    // وجبات الحبايب
     { id: 71, cat: "\u0648\u062c\u0628\u0627\u062a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0648\u062c\u0628\u0629 \u0645\u0634\u0648\u064a\u0627\u062a \u0645\u0634\u0643\u0644\u0629", desc: "\u0643\u0628\u0627\u0628 - \u0643\u0641\u062a\u0629 - \u0631\u064a\u0634 - \u0643\u0628\u062f\u0629 - \u0646\u064a\u0641\u0627 - \u0637\u0631\u0628 - \u0633\u062c\u0642 \u0645\u0639 \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0648\u062c\u0628\u0629", p: 710 }] },
     { id: 72, cat: "\u0648\u062c\u0628\u0627\u062a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0648\u062c\u0628\u0629 \u0645\u062e\u062a\u0627\u0631\u0627\u062a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", desc: "\u0643\u0641\u062a\u0629 \u0644\u062d\u0645\u0629 - \u0637\u0631\u0628 - \u0646\u064a\u0641\u0627 - \u0633\u062c\u0642 - \u062d\u0648\u0627\u0648\u0634\u064a \u0641\u0631\u0627\u062e \u0648\u0644\u062d\u0645\u0629 - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0648\u062c\u0628\u0629", p: 630 }] },
     { id: 73, cat: "\u0648\u062c\u0628\u0627\u062a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0648\u062c\u0628\u0629 \u0645\u0634\u0648\u064a\u0627\u062a \u0645\u0644\u0643\u064a\u0629 \u0645\u0634\u0643\u0644\u0629", desc: "\u0643\u0628\u0627\u0628 - \u0643\u0641\u062a\u0629 - \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 - \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0648\u062c\u0628\u0629", p: 395 }] },
     { id: 74, cat: "\u0648\u062c\u0628\u0627\u062a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0648\u062c\u0628\u0629 \u0645\u0634\u0648\u064a\u0627\u062a \u062f\u062c\u0627\u062c \u0645\u0634\u0643\u0644\u0629", desc: "\u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 - \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0641\u0631\u062e\u0629 - \u062d\u0648\u0627\u0648\u0634\u064a \u0641\u0631\u0627\u062e - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 0, img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0648\u062c\u0628\u0629", p: 310 }] },
     { id: 75, cat: "\u0648\u062c\u0628\u0627\u062a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0648\u062c\u0628\u0629 \u062a\u0634\u0643\u064a\u0644\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628", desc: "\u0642\u0637\u0639\u062a\u0627\u0646 \u0644\u062d\u0645 - \u0642\u0637\u0639\u062a\u0627\u0646 \u0643\u0641\u062a\u0629 - \u0642\u0637\u0639\u062a\u0627\u0646 \u0634\u064a\u0634 - \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0648\u062c\u0628\u0629", p: 360 }] },
 
-    { id: 81, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0623\u0631\u0628\u0639 \u0646\u062c\u0648\u0645", desc: "\u0646\u0635\u0641 \u0634\u064a\u0634 - \u0646\u0635\u0641 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0646\u0635\u0641 \u0641\u0631\u062e\u0629 - \u0646\u0635\u0641 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u062d\u0648\u0627\u0648\u0634\u064a \u0641\u0631\u0627\u062e", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 870 }] },
-    { id: 82, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062e\u0645\u0633 \u0635\u062d\u0627\u0628", desc: "\u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e \u0648\u0644\u062d\u0645\u0629 - \u0631\u0628\u0639 \u0644\u062d\u0645\u0629 - \u0631\u0628\u0639 \u0631\u064a\u0634 - \u0631\u0628\u0639 \u0637\u0631\u0628 - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0646\u0635\u0641 \u0628\u0633\u0645\u062a\u064a", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 1560 }] },
-    { id: 83, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0634\u0648\u0627\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628", desc: "\u0646\u0635\u0641 \u0643\u0628\u0627\u0628 \u0645\u0634\u0643\u0644 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0641\u0631\u062e\u0629", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 655 }] },
-    { id: 84, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u0628\u0627\u0634\u0648\u0627\u062a", desc: "\u0646\u0635\u0641 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0646\u0635\u0641 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u0645\u062d\u0634\u064a", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 750 }] },
-    { id: 85, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628 1", desc: "\u0646\u0635\u0641 \u0645\u0634\u0643\u0644 - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0645\u062d\u0634\u064a - \u0633\u0645\u0628\u0648\u0633\u0643 - \u0643\u064a\u0644\u0648 \u0628\u0633\u0645\u062a\u064a", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 1310 }] },
-    { id: 86, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628 2", desc: "\u0646\u0635\u0641 \u0645\u0634\u0643\u0644 - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0645\u0648\u0632\u0629 - \u0645\u062d\u0634\u064a - \u0633\u0645\u0628\u0648\u0633\u0643 - \u0643\u064a\u0644\u0648 \u0628\u0633\u0645\u062a\u064a", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 1710 }] },
-    { id: 87, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628 3", desc: "\u0646\u0635\u0641 \u0645\u0634\u0643\u0644 - \u0636\u0644\u0639 \u0636\u0627\u0646\u064a - \u0645\u0648\u0632\u0629 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0645\u062d\u0634\u064a - \u0633\u0645\u0628\u0648\u0633\u0643 - \u0643\u064a\u0644\u0648 \u0628\u0633\u0645\u062a\u064a", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 2360 }] },
-    { id: 88, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u062d\u064a\u062f\u0631 \u0628\u0627\u0634\u0627 \u0627\u0644\u0634\u064a\u0634\u064a\u0646\u064a\"", desc: "\u062b\u0644\u062b \u0643\u0628\u0627\u0628 \u0645\u0634\u0643\u0644 - \u0637\u0628\u0642 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629 - \u062e\u0628\u0632 \u0648\u0633\u0644\u0637\u0627\u062a", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 400 }] },
-    { id: 89, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0639\u0628\u062f \u0627\u0644\u062d\u064a \u0628\u0627\u0634\u0627 \u062e\u0644\u064a\u0644\"", desc: "\u0636\u0644\u0639 \u0636\u0627\u0646\u064a \u0646\u0635\u0641 \u0643\u064a\u0644\u0648 - \u0637\u0628\u0642 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u0645\u0643\u0633\u0631\u0627\u062a - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 650 }] },
-    { id: 90, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0646\u0639\u0645\u0627\u0646 \u0628\u0627\u0634\u0627 \u0627\u0644\u0623\u0639\u0635\u0631\"", desc: "\u0633\u064a\u062e \u0643\u0641\u062a\u0629 \u0644\u062d\u0645\u0629 - \u0633\u064a\u062e \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0633\u064a\u062e \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 - \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 275 }] },
-    { id: 108, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0645\u062d\u0628 \u0628\u0627\u0634\u0627\"", desc: "\u0646\u0635\u0641 \u0643\u064a\u0644\u0648 \u0647\u0628\u0631\u0629 \u0636\u0627\u0646\u064a - \u0637\u0628\u0642 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u0645\u0643\u0633\u0631\u0627\u062a - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 650 }] },
-    { id: 109, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0639\u0644\u064a \u0628\u0643\"", desc: "\u062b\u0645\u0646 \u0633\u062c\u0642 \u0636\u0627\u0646\u064a - \u062b\u0645\u0646 \u0637\u0631\u0628 - \u062b\u0645\u0646 \u0644\u062d\u0645\u0629 - \u0637\u0628\u0642 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 465 }] },
-    { id: 110, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0623\u0643\u0644\u0629 \u0632\u0645\u0627\u0646\"", desc: "\u0646\u0635\u0641 \u0641\u0631\u0627\u062e - \u0637\u0628\u0642 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 0, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 240 }] },
-    { id: 1004, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0641\u0631\u064a\u062f \u0628\u0627\u0634\u0627", desc: "\u062b\u0644\u062b \u0631\u064a\u0634 \u0636\u0627\u0646\u064a - \u0637\u0628\u0642 \u0623\u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0645\u062d\u0645\u0631\u0629", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 455 }] },
+    // صواني الحبايب
+    { id: 81, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0623\u0631\u0628\u0639 \u0646\u062c\u0648\u0645", desc: "\u0646\u0635 \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 - \u0646\u0635 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0646\u0635 \u0641\u0631\u062e\u0629 - \u0646\u0635 \u0628\u0633\u0645\u062a\u064a \u062e\u0644\u0637\u0629 - \u0631\u063a\u064a\u0641 \u062d\u0648\u0627\u0648\u0634\u064a \u0641\u0631\u0627\u062e", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 870 }] },
+    { id: 82, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062e\u0645\u0633 \u0635\u062d\u0627\u0628", desc: "\u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0644\u062d\u0645\u0629 - \u0631\u0628\u0639 \u0644\u062d\u0645\u0629 - \u0631\u0628\u0639 \u0631\u064a\u0634 - \u0631\u0628\u0639 \u0637\u0631\u0628 - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0646\u0635 \u0628\u0633\u0645\u062a\u064a \u062e\u0644\u0637\u0629", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 1600 }] },
+    { id: 83, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0634\u0648\u0627\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628", desc: "\u0646\u0635 \u0643\u0628\u0627\u0628 \u0645\u0634\u0643\u0644 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0641\u0631\u062e\u0629", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 675 }] },
+    { id: 84, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u0628\u0627\u0634\u0648\u0627\u062a", desc: "\u0646\u0635 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0646\u0635 \u0628\u0633\u0645\u062a\u064a \u062e\u0644\u0637\u0629 - \u0645\u062d\u0634\u064a \u0645\u0634\u0643\u0644", pop: 0, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 750 }] },
+    { id: 85, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628 1", desc: "\u0646\u0635 \u0645\u0634\u0643\u0644 - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 \u0636\u0627\u0646\u064a - \u0645\u062d\u0634\u064a \u0645\u0634\u0643\u0644 - \u0633\u0645\u0628\u0648\u0633\u0643 \u0645\u0634\u0643\u0644 - \u0643\u064a\u0644\u0648 \u0628\u0633\u0645\u062a\u064a \u062e\u0644\u0637\u0629", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 1320 }] },
+    { id: 86, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628 2", desc: "\u0646\u0635 \u0645\u0634\u0643\u0644 - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0645\u0648\u0632\u0629 \u0645\u0634\u0648\u064a\u0629 - \u0645\u062d\u0634\u064a \u0645\u0634\u0643\u0644 - \u0633\u0645\u0628\u0648\u0633\u0643 \u0645\u0634\u0643\u0644 - \u0643\u064a\u0644\u0648 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u062e\u0644\u0637\u0629", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 1750 }] },
+    { id: 87, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0627\u0644\u062d\u0628\u0627\u064a\u0628 3", desc: "\u0646\u0635 \u0645\u0634\u0643\u0644 - \u0636\u0644\u0639 \u0636\u0627\u0646\u064a - \u0645\u0648\u0632\u0629 \u0645\u0634\u0648\u064a\u0629 - \u0631\u0628\u0639 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0631\u0628\u0639 \u0634\u064a\u0634 - \u0631\u0628\u0639 \u0645\u0645\u0628\u0627\u0631 - \u0645\u062d\u0634\u064a \u0645\u0634\u0643\u0644 - \u0633\u0645\u0628\u0648\u0633\u0643 \u0645\u0634\u0643\u0644 - \u0643\u064a\u0644\u0648 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u062e\u0644\u0637\u0629", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 2420 }] },
+    { id: 88, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u062d\u064a\u062f\u0631 \u0628\u0627\u0634\u0627 \u0627\u0644\u0634\u064a\u0634\u064a\u0646\u064a\"", desc: "\u062a\u0644\u062a \u0643\u0628\u0627\u0628 \u0645\u0634\u0643\u0644 - \u0637\u0628\u0642 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064a\u062a - \u062e\u0628\u0632 \u0648\u0633\u0644\u0637\u0627\u062a", pop: 1, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 415 }] },
+    { id: 89, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0639\u0628\u062f \u0627\u0644\u062d\u064a \u0628\u0627\u0634\u0627 \u062e\u0644\u064a\u0644\"", desc: "\u0636\u0644\u0639 \u0636\u0627\u0646\u064a \u0646\u0635 \u0643\u064a\u0644\u0648 - \u0637\u0628\u0642 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u0645\u0643\u0633\u0631\u0627\u062a - \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064a\u062a", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 670 }] },
+    { id: 90, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0646\u0639\u0645\u0627\u0646 \u0628\u0627\u0634\u0627 \u0627\u0644\u0623\u0639\u0635\u0631\"", desc: "\u0633\u064a\u062e \u0643\u0641\u062a\u0629 \u0644\u062d\u0645\u0629 - \u0633\u064a\u062e \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e - \u0633\u064a\u062e \u0634\u064a\u0634 \u0637\u0627\u0648\u0648\u0642 - \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064a\u062a", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 280 }] },
+    { id: 108, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0645\u062d\u0628 \u0628\u0627\u0634\u0627\"", desc: "\u0646\u0635 \u0643\u064a\u0644\u0648 \u0647\u0628\u0631\u0629 \u0636\u0627\u0646\u064a - \u0637\u0628\u0642 \u0628\u0633\u0645\u062a\u064a \u0628\u0627\u0644\u0645\u0643\u0633\u0631\u0627\u062a - \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064a\u062a", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 670 }] },
+    { id: 109, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0639\u0644\u064a \u0628\u0643\"", desc: "\u062b\u0645\u0646 \u0633\u062c\u0642 \u0636\u0627\u0646\u064a - \u062b\u0645\u0646 \u0637\u0631\u0628 - \u062b\u0645\u0646 \u0644\u062d\u0645\u0629 - \u0637\u0628\u0642 \u0631\u0632 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064a\u062a", pop: 0, img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 480 }] },
+    { id: 110, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \"\u0623\u0643\u0644\u0629 \u0632\u0645\u0627\u0646\"", desc: "\u0646\u0635 \u0641\u0631\u0627\u062e - \u0637\u0628\u0642 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064a\u062a", pop: 0, img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 240 }] },
+    { id: 1004, cat: "\u0635\u0648\u0627\u0646\u064a \u0627\u0644\u062d\u0628\u0627\u064a\u0628", name: "\u0635\u064a\u0646\u064a\u0629 \u0641\u0631\u064a\u062f \u0628\u0627\u0634\u0627", desc: "\u062a\u0644\u062a \u0631\u064a\u0634 \u0636\u0627\u0646\u064a - \u0637\u0628\u0642 \u0628\u0633\u0645\u062a\u064a - \u0628\u0637\u0627\u0637\u0633 \u0628\u0648\u0645 \u0641\u0631\u064a\u062a", pop: 1, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0635\u064a\u0646\u064a\u0629", p: 470 }] },
 
+    // السندوتشات
     { id: 91, cat: "\u0627\u0644\u0633\u0646\u062f\u0648\u062a\u0634\u0627\u062a", name: "\u0633\u0646\u062f\u0648\u062a\u0634 \u0643\u0641\u062a\u0629 \u0644\u062d\u0645\u0629", desc: "\u0643\u0641\u062a\u0629 \u0644\u062d\u0645 \u0645\u0634\u0648\u064a\u0629", pop: 1, img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0644\u062f\u064a", p: 110 }, { n: "\u0633\u0648\u0631\u064a / \u0641\u0631\u0646\u0633\u0627\u0648\u064a", p: 120 }] },
     { id: 92, cat: "\u0627\u0644\u0633\u0646\u062f\u0648\u062a\u0634\u0627\u062a", name: "\u0633\u0646\u062f\u0648\u062a\u0634 \u0643\u0641\u062a\u0629 \u0641\u0631\u0627\u062e", desc: "\u0643\u0641\u062a\u0629 \u062f\u062c\u0627\u062c \u0645\u0634\u0648\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0644\u062f\u064a", p: 55 }, { n: "\u0633\u0648\u0631\u064a / \u0641\u0631\u0646\u0633\u0627\u0648\u064a", p: 65 }] },
     { id: 93, cat: "\u0627\u0644\u0633\u0646\u062f\u0648\u062a\u0634\u0627\u062a", name: "\u0633\u0646\u062f\u0648\u062a\u0634 \u0643\u0628\u062f\u0629 \u0645\u0634\u0648\u064a\u0629 \u0623\u0648 \u0625\u0633\u0643\u0646\u062f\u0631\u0627\u0646\u064a", desc: "\u0643\u0628\u062f\u0629 \u0645\u0634\u0648\u064a\u0629 \u0623\u0648 \u0625\u0633\u0643\u0646\u062f\u0631\u0627\u0646\u064a", pop: 0, img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0644\u062f\u064a", p: 140 }, { n: "\u0633\u0648\u0631\u064a / \u0641\u0631\u0646\u0633\u0627\u0648\u064a", p: 150 }] },
@@ -894,6 +990,7 @@ const DB = {
     { id: 1002, cat: "\u0627\u0644\u0633\u0646\u062f\u0648\u062a\u0634\u0627\u062a", name: "\u0633\u0646\u062f\u0648\u062a\u0634 \u0628\u0627\u0646\u064a\u0647 \u0645\u0634\u0648\u064a", desc: "\u0634\u0631\u0627\u0626\u062d \u062f\u062c\u0627\u062c \u0628\u0627\u0646\u064a\u0647 \u0645\u0634\u0648\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0644\u062f\u064a", p: 60 }, { n: "\u0633\u0648\u0631\u064a / \u0641\u0631\u0646\u0633\u0627\u0648\u064a", p: 70 }] },
     { id: 1003, cat: "\u0627\u0644\u0633\u0646\u062f\u0648\u062a\u0634\u0627\u062a", name: "\u0633\u0646\u062f\u0648\u062a\u0634 \u0637\u0631\u0628", desc: "\u0637\u0631\u0628 \u0636\u0627\u0646\u064a \u0645\u0634\u0648\u064a", pop: 1, img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0644\u062f\u064a", p: 140 }, { n: "\u0633\u0648\u0631\u064a / \u0641\u0631\u0646\u0633\u0627\u0648\u064a", p: 150 }] },
 
+    // السلطات والمقبلات
     { id: 111, cat: "\u0627\u0644\u0633\u0644\u0637\u0627\u062a \u0648\u0627\u0644\u0645\u0642\u0628\u0644\u0627\u062a", name: "\u0633\u0644\u0637\u0629 \u062e\u0636\u0631\u0627\u0621", desc: "\u0633\u0644\u0637\u0629 \u062e\u0636\u0631\u0648\u0627\u062a \u0637\u0627\u0632\u062c\u0629", pop: 1, img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 20 }] },
     { id: 112, cat: "\u0627\u0644\u0633\u0644\u0637\u0627\u062a \u0648\u0627\u0644\u0645\u0642\u0628\u0644\u0627\u062a", name: "\u0637\u062d\u064a\u0646\u0629", desc: "\u0633\u0644\u0637\u0629 \u0637\u062d\u064a\u0646\u0629 \u0628\u0627\u0644\u0633\u0645\u0633\u0645", pop: 1, img: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 15 }] },
     { id: 113, cat: "\u0627\u0644\u0633\u0644\u0637\u0627\u062a \u0648\u0627\u0644\u0645\u0642\u0628\u0644\u0627\u062a", name: "\u0628\u0627\u0628\u0627 \u063a\u0646\u0648\u062c", desc: "\u0633\u0644\u0637\u0629 \u0628\u0627\u0630\u0646\u062c\u0627\u0646 \u0645\u0634\u0648\u064a \u0628\u0627\u0644\u0637\u062d\u064a\u0646\u0629", pop: 0, img: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 15 }] },
@@ -905,6 +1002,7 @@ const DB = {
     { id: 119, cat: "\u0627\u0644\u0633\u0644\u0637\u0627\u062a \u0648\u0627\u0644\u0645\u0642\u0628\u0644\u0627\u062a", name: "\u062d\u0645\u0635", desc: "\u0645\u062a\u0628\u0644 \u062d\u0645\u0635 \u0628\u0627\u0644\u0637\u062d\u064a\u0646\u0629", pop: 0, img: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 25 }] },
     { id: 120, cat: "\u0627\u0644\u0633\u0644\u0637\u0627\u062a \u0648\u0627\u0644\u0645\u0642\u0628\u0644\u0627\u062a", name: "\u0637\u0645\u0627\u0637\u0645 \u0645\u062a\u0628\u0644\u0629", desc: "\u0634\u0631\u0627\u0626\u062d \u0637\u0645\u0627\u0637\u0645 \u0645\u062a\u0628\u0644\u0629 \u0628\u0627\u0644\u062b\u0648\u0645 \u0648\u0627\u0644\u0643\u0645\u0648\u0646", pop: 0, img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0637\u0628\u0642", p: 25 }] },
 
+    // المشروبات
     { id: 121, cat: "\u0627\u0644\u0645\u0634\u0631\u0648\u0628\u0627\u062a", name: "\u0645\u0634\u0631\u0648\u0628 \u063a\u0627\u0632\u064a (\u0639\u0644\u0628\u0629)", desc: "\u0645\u0634\u0631\u0648\u0628\u0627\u062a \u063a\u0627\u0632\u064a\u0629 \u0645\u062a\u0646\u0648\u0639\u0629", pop: 1, img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0639\u0644\u0628\u0629", p: 25 }] },
     { id: 122, cat: "\u0627\u0644\u0645\u0634\u0631\u0648\u0628\u0627\u062a", name: "\u0645\u064a\u0627\u0647 \u0645\u0639\u062f\u0646\u064a\u0629 \u0643\u0628\u064a\u0631\u0629", desc: "\u0632\u062c\u0627\u062c\u0629 \u0645\u064a\u0627\u0647 \u0645\u0639\u062f\u0646\u064a\u0629 \u0643\u0628\u064a\u0631\u0629", pop: 0, img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0632\u062c\u0627\u062c\u0629", p: 20 }] },
     { id: 123, cat: "\u0627\u0644\u0645\u0634\u0631\u0648\u0628\u0627\u062a", name: "\u0642\u0647\u0648\u0629 \u062a\u0631\u0643\u064a", desc: "\u0641\u0646\u062c\u0627\u0646 \u0642\u0647\u0648\u0629 \u062a\u0631\u0643\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0641\u0646\u062c\u0627\u0646", p: 25 }] },
@@ -916,6 +1014,7 @@ const DB = {
     { id: 129, cat: "\u0627\u0644\u0645\u0634\u0631\u0648\u0628\u0627\u062a", name: "\u0643\u0627\u0628\u062a\u0634\u064a\u0646\u0648", desc: "\u0643\u0648\u0628 \u0643\u0627\u0628\u062a\u0634\u064a\u0646\u0648 \u0628\u0631\u063a\u0648\u0629 \u0627\u0644\u062d\u0644\u064a\u0628", pop: 0, img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0643\u0648\u0628", p: 35 }] },
     { id: 130, cat: "\u0627\u0644\u0645\u0634\u0631\u0648\u0628\u0627\u062a", name: "\u0639\u0644\u0628\u0629 \u0645\u0646\u0627\u062f\u064a\u0644", desc: "\u0639\u0644\u0628\u0629 \u0645\u0646\u0627\u062f\u064a\u0644 \u0648\u0631\u0642\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0639\u0644\u0628\u0629", p: 10 }] },
 
+    // الشوربة وطلبات خاصة
     { id: 141, cat: "\u0627\u0644\u0634\u0648\u0631\u0628\u0629 \u0648\u0637\u0644\u0628\u0627\u062a \u062e\u0627\u0635\u0629", name: "\u0634\u0648\u0631\u0628\u0629 \u0644\u0633\u0627\u0646 \u0639\u0635\u0641\u0648\u0631", desc: "\u0634\u0648\u0631\u0628\u0629 \u0644\u0633\u0627\u0646 \u0639\u0635\u0641\u0648\u0631 \u0633\u0627\u062e\u0646\u0629", pop: 0, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0648\u0644\u0629", p: 25 }] },
     { id: 142, cat: "\u0627\u0644\u0634\u0648\u0631\u0628\u0629 \u0648\u0637\u0644\u0628\u0627\u062a \u062e\u0627\u0635\u0629", name: "\u0634\u0648\u0631\u0628\u0629 \u062d\u0645\u0627\u0645", desc: "\u0634\u0648\u0631\u0628\u0629 \u062d\u0645\u0627\u0645 \u0628\u0644\u062f\u064a \u063a\u0646\u064a\u0629", pop: 0, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0648\u0644\u0629", p: 120 }] },
     { id: 143, cat: "\u0627\u0644\u0634\u0648\u0631\u0628\u0629 \u0648\u0637\u0644\u0628\u0627\u062a \u062e\u0627\u0635\u0629", name: "\u0634\u0648\u0631\u0628\u0629 \u0639\u062f\u0633", desc: "\u0634\u0648\u0631\u0628\u0629 \u0639\u062f\u0633 \u0623\u0635\u0641\u0631 \u0633\u0627\u062e\u0646\u0629", pop: 0, img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=70", sizes: [{ n: "\u0628\u0648\u0644\u0629", p: 30 }] },
@@ -940,6 +1039,7 @@ let taps = 0;
 let tapTimer = null;
 let tempEdImg = "";
 let tempAddImg = "";
+let tempOffImg = "";
 
 function applyBgs() {
   const h = document.getElementById("hdr");
@@ -949,6 +1049,35 @@ function applyBgs() {
   if (DB.bgImg) {
     document.body.style.backgroundImage = `linear-gradient(180deg, rgba(14,6,6,0.72), rgba(14,6,6,0.9)), url("${DB.bgImg}")`;
   }
+}
+
+/* ====== عرض العروض النشطة للزبائن ====== */
+function drawPublicOffers() {
+  if (!DB.offers) DB.offers = [];
+  const now = new Date().getTime();
+  const activeOffers = DB.offers.filter(o => {
+    if (!o.active) return false;
+    const s = o.start ? new Date(o.start).getTime() : 0;
+    const e = o.end ? new Date(o.end).getTime() : Infinity;
+    return now >= s && now <= e;
+  });
+
+  const box = document.getElementById("offersDisplay");
+  if (!activeOffers.length) {
+    box.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = activeOffers.map(o => `
+    <div class="offer-banner">
+      ${o.img ? `<img src="${o.img}" class="offer-img" alt="">` : ''}
+      <div style="flex:1;min-width:0;">
+        <span class="offer-badge">\ud83d\udd25 \u0639\u0631\u0636 \u062e\u0627\u0635</span>
+        <div style="font-size:15px;font-weight:900;color:var(--gold);">${o.title}</div>
+        <div style="font-size:12.5px;color:#fff;margin-top:2px;line-height:1.4;">${o.desc}</div>
+      </div>
+    </div>
+  `).join("");
 }
 
 function setBranchInfo(i) {
@@ -1105,24 +1234,38 @@ function closeMod(id) {
 }
 
 function sendWA() {
-  const addr = document.getElementById("cAddr").value.trim();
+  const cname = document.getElementById("cName").value.trim();
   const phone = document.getElementById("cPhone").value.trim();
-  if (!addr) return alert("\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0627\u0644\u0639\u0646\u0648\u0627\u0646");
-  if (!phone) return alert("\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644");
+  const addr = document.getElementById("cAddr").value.trim();
+  const table = document.getElementById("cTable").value.trim();
+
+  if (!cname) return alert("\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0627\u0644\u0627\u0633\u0645");
+  if (!phone) return alert("\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0631\u0642\u0645 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646");
+  if (!addr && !table) return alert("\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0644\u0644\u062f\u0644\u064a\u0641\u0631\u064a \u0623\u0648 \u0631\u0642\u0645 \u0627\u0644\u062a\u0631\u0627\u0628\u064a\u0632\u0629 \u0644\u0644\u0635\u0627\u0644\u0629");
 
   const b = DB.branches[brIdx];
   const mSum = cart.reduce((a, c) => a + c.total, 0);
-  let txt = `*\u0637\u0644\u0628 \u062c\u062f\u064a\u062f - \u0645\u0637\u0639\u0645 \u0627\u0644\u062d\u0628\u0627\u064a\u0628*\n*\u0627\u0644\u0641\u0631\u0639:* ${b.name}\n*\u0627\u0644\u0639\u0646\u0648\u0627\u0646:* ${addr}\n*\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644:* ${phone}\n------------------\n`;
+  let txt = `*\u0637\u0644\u0628 \u062c\u062f\u064a\u062f - \u0645\u0637\u0639\u0645 \u0627\u0644\u062d\u0628\u0627\u064a\u0628*\n*\u0627\u0644\u0641\u0631\u0639:* ${b.name}\n*\u0627\u0644\u0627\u0633\u0645:* ${cname}\n*\u0631\u0642\u0645 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646:* ${phone}\n`;
+  if (table) {
+    txt += `*\u0646\u0648\u0639 \u0627\u0644\u0637\u0644\u0628:* \u0635\u0627\u0644\u0629 - \u062a\u0631\u0627\u0628\u064a\u0632\u0629 \u0631\u0642\u0645 (${table})\n`;
+  }
+  if (addr) {
+    txt += `*\u0627\u0644\u0639\u0646\u0648\u0627\u0646:* ${addr}\n`;
+  }
+  txt += `------------------\n`;
   cart.forEach((c, i) => {
     txt += `${i + 1}. *${c.name}* (${c.size}) \u00d7 ${c.q} = ${c.total} \u062c.\u0645\n`;
     if (c.ex.length) txt += `   \u0627\u0644\u0625\u0636\u0627\u0641\u0627\u062a: ${c.ex.join("\u060c ")}\n`;
     if (c.note) txt += `   \u0645\u0644\u0627\u062d\u0638\u0627\u062a: ${c.note}\n`;
   });
-  txt += `------------------\n*\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0643\u0644\u064a:* ${mSum} \u062c.\u0645`;
+  txt += `------------------\n*\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a:* ${mSum} \u062c.\u0645`;
+  if (table) {
+    txt += `\n*(\u064a\u064f\u0636\u0627\u0641 10% \u062e\u062f\u0645\u0629 \u0635\u0627\u0644\u0629)*`;
+  }
   window.open(`https://wa.me/${b.wa}?text=${encodeURIComponent(txt)}`, "_blank");
 }
 
-/* ====== وظائف لوحة الإدارة المطورة ====== */
+/* ====== وظائف لوحة الإدارة ====== */
 function tapAdmin() {
   taps++;
   clearTimeout(tapTimer);
@@ -1133,6 +1276,7 @@ function tapAdmin() {
       document.getElementById("wa0Inp").value = DB.branches[0].wa;
       document.getElementById("wa1Inp").value = DB.branches[1].wa;
       initAdminMenus();
+      renderAdmOffers();
       switchAdmTab('edit');
       document.getElementById("adminModal").classList.add("show");
     }
@@ -1142,9 +1286,11 @@ function tapAdmin() {
 function switchAdmTab(t) {
   document.getElementById("admSecEdit").style.display = t === 'edit' ? 'block' : 'none';
   document.getElementById("admSecAdd").style.display = t === 'add' ? 'block' : 'none';
+  document.getElementById("admSecOff").style.display = t === 'off' ? 'block' : 'none';
   document.getElementById("admSecSet").style.display = t === 'set' ? 'block' : 'none';
   document.getElementById("tabEditBtn").classList.toggle("active", t === 'edit');
   document.getElementById("tabAddBtn").classList.toggle("active", t === 'add');
+  document.getElementById("tabOffBtn").classList.toggle("active", t === 'off');
   document.getElementById("tabSetBtn").classList.toggle("active", t === 'set');
 }
 
@@ -1181,9 +1327,9 @@ function loadItemToEdit() {
 }
 
 function renderEdSizes(sizes) {
-  document.getElementById("edSizesList").innerHTML = sizes.map((s, idx) => `
+  document.getElementById("edSizesList").innerHTML = sizes.map((s) => `
     <div class="size-edit-row">
-      <input type="text" class="ed-sz-n" value="${s.n}" placeholder="\u0627\u0644\u062d\u062c\u0645">
+      <input type="text" class="ed-sz-n" value="${s.n}" placeholder="\u0627\u0644\u0648\u0632\u0646 / \u0627\u0644\u062d\u062c\u0645">
       <input type="number" class="ed-sz-p" value="${s.p}" placeholder="\u0627\u0644\u0633\u0639\u0631">
       ${sizes.length > 1 ? `<button type="button" class="btn-red" onclick="this.parentElement.remove()">X</button>` : '<span></span>'}
     </div>
@@ -1194,7 +1340,7 @@ function addEdSizeRow() {
   const div = document.createElement("div");
   div.className = "size-edit-row";
   div.innerHTML = `
-    <input type="text" class="ed-sz-n" value="\u0643\u0628\u064a\u0631" placeholder="\u0627\u0644\u062d\u062c\u0645">
+    <input type="text" class="ed-sz-n" value="\u0646\u0635\u0641 \u0643\u064a\u0644\u0648" placeholder="\u0627\u0644\u0648\u0632\u0646">
     <input type="number" class="ed-sz-p" value="0" placeholder="\u0627\u0644\u0633\u0639\u0631">
     <button type="button" class="btn-red" onclick="this.parentElement.remove()">X</button>
   `;
@@ -1272,6 +1418,75 @@ function addNewItem() {
   alert("\u062a\u0645\u062a \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0635\u0646\u0641 \u0628\u0646\u062c\u0627\u062d! \u0644\u0627 \u062a\u0646\u0633\u064e \u0646\u0633\u062e \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0645\u062d\u062f\u062b \u0641\u064a \u0627\u0644\u0623\u0633\u0641\u0644.");
 }
 
+/* ====== وظائف إدارة العروض ====== */
+function addOffer() {
+  const title = document.getElementById("offTitle").value.trim();
+  const desc = document.getElementById("offDesc").value.trim();
+  const start = document.getElementById("offStart").value;
+  const end = document.getElementById("offEnd").value;
+  const active = document.getElementById("offActive").checked;
+
+  if (!title) return alert("\u064a\u0631\u062c\u0649 \u0643\u062a\u0627\u0628\u0629 \u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0639\u0631\u0636");
+  if (!DB.offers) DB.offers = [];
+
+  DB.offers.push({
+    id: Date.now(),
+    title,
+    desc,
+    img: tempOffImg || "",
+    start,
+    end,
+    active
+  });
+
+  document.getElementById("offTitle").value = "";
+  document.getElementById("offDesc").value = "";
+  document.getElementById("offStart").value = "";
+  document.getElementById("offEnd").value = "";
+  tempOffImg = "";
+
+  drawPublicOffers();
+  renderAdmOffers();
+  alert("\u062a\u0645 \u062d\u0641\u0638 \u0648\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0639\u0631\u0636! \u0644\u0627 \u062a\u0646\u0633\u064e \u0646\u0633\u062e \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0645\u062d\u062f\u062b \u0641\u064a \u0627\u0644\u0623\u0633\u0641\u0644 \u0644\u062a\u062b\u0628\u064a\u062a\u0647 \u0644\u0644\u0632\u0628\u0627\u0626\u0646.");
+}
+
+function renderAdmOffers() {
+  const box = document.getElementById("admOffersList");
+  if (!DB.offers || !DB.offers.length) {
+    box.innerHTML = `<p style="font-size:12px;color:var(--muted);text-align:center;">\u0644\u0627 \u062a\u0648\u062c\u062f \u0639\u0631\u0648\u0636 \u0645\u0633\u062c\u0644\u0629 \u062d\u0627\u0644\u064a\u0627\u064b.</p>`;
+    return;
+  }
+  box.innerHTML = DB.offers.map((o, idx) => `
+    <div class="opt-row" style="cursor:default; gap:8px;">
+      ${o.img ? `<img src="${o.img}" style="width:45px;height:45px;border-radius:8px;object-fit:cover;">` : ''}
+      <div style="flex:1;min-width:0;">
+        <b style="color:var(--gold);">${o.title}</b>
+        <div style="font-size:11px;color:${o.active ? '#4ade80' : '#f87171'};">
+          ${o.active ? '\u25cf \u0638\u0627\u0647\u0631 \u0644\u0644\u0632\u0628\u0627\u0626\u0646 \u0627\u0644\u0622\u0646' : '\u25cb \u0645\u062a\u0648\u0642\u0641'}
+        </div>
+        ${o.start || o.end ? `<small style="color:var(--muted);font-size:10px;">\u0645\u0646: ${o.start ? o.start.replace('T',' ') : '\u0627\u0644\u0622\u0646'} | \u0625\u0644\u0649: ${o.end ? o.end.replace('T',' ') : '\u0645\u0641\u062a\u0648\u062d'}</small>` : ''}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <button class="branch-btn" style="padding:3px 8px;font-size:11px;" onclick="togOffer(${idx})">${o.active ? '\u0625\u064a\u0642\u0627\u0641' : '\u062a\u0641\u0639\u064a\u0644'}</button>
+        <button class="btn-red" style="padding:3px 8px;font-size:11px;" onclick="delOffer(${idx})">\u062d\u0630\u0641</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function togOffer(idx) {
+  DB.offers[idx].active = !DB.offers[idx].active;
+  drawPublicOffers();
+  renderAdmOffers();
+}
+
+function delOffer(idx) {
+  if (!confirm("\u062d\u0630\u0641 \u0647\u0630\u0627 \u0627\u0644\u0639\u0631\u0636\u061f")) return;
+  DB.offers.splice(idx, 1);
+  drawPublicOffers();
+  renderAdmOffers();
+}
+
 function loadItemImg(ev, mode) {
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
@@ -1280,13 +1495,14 @@ function loadItemImg(ev, mode) {
     const im = new Image();
     im.onload = () => {
       const cv = document.createElement("canvas");
-      const sc = im.width > 400 ? 400 / im.width : 1;
+      const sc = im.width > 450 ? 450 / im.width : 1;
       cv.width = Math.round(im.width * sc);
       cv.height = Math.round(im.height * sc);
       cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
       const url = cv.toDataURL("image/jpeg", 0.75);
       if (mode === "ed") tempEdImg = url;
-      else tempAddImg = url;
+      else if (mode === "add") tempAddImg = url;
+      else if (mode === "off") tempOffImg = url;
     };
     im.src = e.target.result;
   };
@@ -1319,7 +1535,7 @@ function saveAdm() {
   DB.branches[0].wa = document.getElementById("wa0Inp").value.trim() || DB.branches[0].wa;
   DB.branches[1].wa = document.getElementById("wa1Inp").value.trim() || DB.branches[1].wa;
   applyBgs();
-  alert("\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0625\u0639\u0683\u0627\u062f\u0627\u062a.");
+  alert("\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a.");
 }
 
 function copyCleanHTML() {
@@ -1335,6 +1551,7 @@ function copyCleanHTML() {
 }
 
 applyBgs();
+drawPublicOffers();
 drawTabs();
 drawMenu();
 </script>
