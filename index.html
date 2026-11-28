@@ -38,10 +38,10 @@
   }
 
   .header {
-    padding: 32px 16px 20px;
+    padding: 34px 16px 24px;
     text-align: center;
     background-color: #180606;
-    background-image: linear-gradient(180deg, rgba(16, 4, 4, 0.65), rgba(16, 4, 4, 0.88));
+    background-image: linear-gradient(180deg, rgba(16, 4, 4, 0.58), rgba(16, 4, 4, 0.85));
     background-size: cover;
     background-position: center;
     border-bottom: 1.5px solid var(--border);
@@ -112,6 +112,7 @@
     font-size: 13px;
     color: var(--muted);
     margin-top: 2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
   }
 
   .branches-row {
@@ -126,7 +127,7 @@
     padding: 8px 16px;
     border-radius: 50px;
     border: 1px solid var(--gold);
-    background: rgba(15, 5, 5, 0.78);
+    background: rgba(15, 5, 5, 0.82);
     color: #fff;
     font-size: 13px;
     font-weight: 800;
@@ -145,29 +146,10 @@
     border-radius: 12px;
     font-size: 12px;
     color: #fff0b3;
-    background: rgba(15, 5, 5, 0.78);
+    background: rgba(15, 5, 5, 0.82);
     border: 1px solid var(--border);
   }
 
-  .links-row {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-
-  .chip-link {
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    color: #fff;
-    text-decoration: none;
-    background: rgba(139, 0, 0, 0.75);
-    border: 1px solid var(--border);
-  }
-
-  /* بانر العروض للزبائن */
   .offers-wrap {
     max-width: 780px;
     margin: 12px auto 0;
@@ -639,12 +621,6 @@
   <div>
     <span class="address-tag" id="addrTag">&#1575;&#1590;&#1594;&#1591; &#1593;&#1604;&#1609; &#1571;&#1610; &#1601;&#1585;&#1593; &#1604;&#1593;&#1585;&#1590; &#1575;&#1604;&#1602;&#1575;&#1574;&#1605;&#1577;</span>
   </div>
-
-  <div class="links-row">
-    <a href="tel:01221120770" id="telLink" class="chip-link">&#128222; <span id="telTxt">01221120770</span></a>
-    <a href="tel:0402245395" id="landLink" class="chip-link">&#9742;&#65039; <span id="landTxt">0402245395</span></a>
-    <a href="https://maps.google.com" target="_blank" id="mapLink" class="chip-link">&#128506;&#65039; &#1575;&#1604;&#1582;&#1585;&#1610;&#1591;&#1577;</a>
-  </div>
 </header>
 
 <!-- قسم عرض العروض النشطة للزبائن -->
@@ -712,7 +688,7 @@
   </div>
 </div>
 
-<!-- لوحة الإدارة المطورة (أصناف + إضافة + عروض + إعدادات) -->
+<!-- لوحة الإدارة المطورة -->
 <div class="overlay" id="adminModal">
   <div class="modal">
     <button class="close-btn" onclick="closeMod('adminModal')">&times;</button>
@@ -725,7 +701,6 @@
       <button class="adm-tab" id="tabSetBtn" onclick="switchAdmTab('set')">&#128295; &#1573;&#1593;&#1583;&#1575;&#1583;&#1575;&#1578;</button>
     </div>
 
-    <!-- تبويب تعديل أو حذف صنف -->
     <div id="admSecEdit">
       <div class="field">
         <label>&#1575;&#1582;&#1578;&#1585; &#1575;&#1604;&#1602;&#1587;&#1605;:</label>
@@ -763,7 +738,6 @@
       </div>
     </div>
 
-    <!-- تبويب إضافة صنف جديد -->
     <div id="admSecAdd" style="display:none;">
       <div class="field">
         <label>&#1575;&#1604;&#1602;&#1587;&#1605;:</label>
@@ -795,7 +769,6 @@
       <button class="btn-gold" onclick="addNewItem()">&#10133; &#1573;&#1590;&#1575;&#1601;&#1577; &#1575;&#1604;&#1589;&#1606;&#1601; &#1604;&#1604;&#1605;&#1610;&#1606;&#1610;&#1608;</button>
     </div>
 
-    <!-- تبويب إدارة العروض -->
     <div id="admSecOff" style="display:none;">
       <div class="field">
         <label>&#1593;&#1606;&#1608;&#1575;&#1606; &#1575;&#1604;&#1593;&#1585;&#1590;:</label>
@@ -828,10 +801,9 @@
       </div>
     </div>
 
-    <!-- تبويب الإعدادات -->
     <div id="admSecSet" style="display:none;">
       <div class="field">
-        <label>&#1589;&#1608;&#1585;&#1577; &#1582;&#1604;&#1601;&#1610;&#1577; &#1575;&#1604;&#1608;&#1575;&#1580;&#1607;&#1577; &#1575;&#1604;&#1593;&#1604;&#1608;&#1610;&#1577; (&#1605;&#1606; &#1580;&#1607;&#1575;&#1586;&#1603;)</label>
+        <label>&#1589;&#1608;&#1585;&#1577; &#1582;&#1604;&#1601;&#1610;&#1577; &#1575;&#1604;&#1608;&#1575;&#1580;&#1607;&#1577; &#1575;&#1604;&#1593;&#1604;&#1608;&#1610;&#1577; / &#1575;&#1604;&#1610;&#1575;&#1601;&#1591;&#1577; (&#1605;&#1606; &#1580;&#1607;&#1575;&#1586;&#1603;)</label>
         <input type="file" accept="image/*" onchange="loadImg(event,'hdr')">
       </div>
       <div class="field">
@@ -862,8 +834,8 @@ const DB = {
   bgImg: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80",
   offers: [],
   branches: [
-    { name: "\u0641\u0631\u0639 \u0645\u064a\u062f\u0627\u0646 \u0623\u0628\u0648 \u062d\u0634\u064a\u0634", addr: "\u0645\u064a\u062f\u0627\u0646 \u0623\u0628\u0648 \u062d\u0634\u064a\u0634 \u0645\u062a\u0641\u0631\u0639 \u0645\u0646 \u0633\u0639\u062f \u0632\u063a\u0644\u0648\u0644 - \u0642\u0628\u0644 \u062d\u0644\u0642\u0629 \u0627\u0644\u0633\u0645\u0643 \u0627\u0644\u0642\u062f\u064a\u0645\u0629", wa: "201221120770", tel: "01221120770", land: "0402245395", map: "https://maps.google.com/?q=\u0645\u064a\u062f\u0627\u0646+\u0627\u0628\u0648+\u062d\u0634\u064a\u0634" },
-    { name: "\u0641\u0631\u0639 \u0627\u0644\u0628\u0646\u062f\u0631", addr: "\u0634\u0627\u0631\u0639 \u0627\u0644\u0628\u062d\u0631 \u0627\u0644\u0628\u0646\u062f\u0631 - \u0628\u062c\u0648\u0627\u0631 \u0627\u0644\u0643\u0648\u0645\u0648\u0646\u064a \u062c\u0627\u0646\u0628\u064a \u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0623\u0647\u0644\u064a", wa: "201025431885", tel: "01025431885", land: "0402236969", map: "https://maps.google.com/?q=\u0634\u0627\u0631\u0639+\u0627\u0644\u0628\u062d\u0631+\u0627\u0644\u0628\u0646\u062f\u0631" }
+    { name: "\u0641\u0631\u0639 \u0645\u064a\u062f\u0627\u0646 \u0623\u0628\u0648 \u062d\u0634\u064a\u0634", addr: "\u0645\u064a\u062f\u0627\u0646 \u0623\u0628\u0648 \u062d\u0634\u064a\u0634 \u0645\u062a\u0641\u0631\u0639 \u0645\u0646 \u0633\u0639\u062f \u0632\u063a\u0644\u0648\u0644 - \u0642\u0628\u0644 \u062d\u0644\u0642\u0629 \u0627\u0644\u0633\u0645\u0643 \u0627\u0644\u0642\u062f\u064a\u0645\u0629", wa: "201221120770" },
+    { name: "\u0641\u0631\u0639 \u0627\u0644\u0628\u0646\u062f\u0631", addr: "\u0634\u0627\u0631\u0639 \u0627\u0644\u0628\u062d\u0631 \u0627\u0644\u0628\u0646\u062f\u0631 - \u0628\u062c\u0648\u0627\u0631 \u0627\u0644\u0643\u0648\u0645\u0648\u0646\u064a \u062c\u0627\u0646\u0628\u064a \u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0623\u0647\u0644\u064a", wa: "201025431885" }
   ],
   extras: [
     { name: "\u0633\u0644\u0637\u0629 \u062e\u0636\u0631\u0627\u0621", price: 20 },
@@ -1044,14 +1016,13 @@ let tempOffImg = "";
 function applyBgs() {
   const h = document.getElementById("hdr");
   if (DB.hdrBg) {
-    h.style.backgroundImage = `linear-gradient(180deg, rgba(16,4,4,0.6), rgba(16,4,4,0.82)), url("${DB.hdrBg}")`;
+    h.style.backgroundImage = `linear-gradient(180deg, rgba(16,4,4,0.52), rgba(16,4,4,0.82)), url("${DB.hdrBg}")`;
   }
   if (DB.bgImg) {
     document.body.style.backgroundImage = `linear-gradient(180deg, rgba(14,6,6,0.72), rgba(14,6,6,0.9)), url("${DB.bgImg}")`;
   }
 }
 
-/* ====== عرض العروض النشطة للزبائن ====== */
 function drawPublicOffers() {
   if (!DB.offers) DB.offers = [];
   const now = new Date().getTime();
@@ -1086,11 +1057,6 @@ function setBranchInfo(i) {
   document.getElementById("bBtn0").classList.toggle("active", i === 0);
   document.getElementById("bBtn1").classList.toggle("active", i === 1);
   document.getElementById("addrTag").textContent = b.addr;
-  document.getElementById("telLink").href = "tel:" + b.tel;
-  document.getElementById("telTxt").textContent = b.tel;
-  document.getElementById("landLink").href = "tel:" + b.land;
-  document.getElementById("landTxt").textContent = b.land;
-  document.getElementById("mapLink").href = b.map;
   document.getElementById("serviceBanner").textContent = b.name + " \u2022 \u064a\u064f\u0636\u0627\u0641 10% \u062e\u062f\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0635\u0627\u0644\u0629 \u0641\u0642\u0637";
   document.getElementById("waBranch").textContent = b.name;
 }
@@ -1265,7 +1231,6 @@ function sendWA() {
   window.open(`https://wa.me/${b.wa}?text=${encodeURIComponent(txt)}`, "_blank");
 }
 
-/* ====== وظائف لوحة الإدارة ====== */
 function tapAdmin() {
   taps++;
   clearTimeout(tapTimer);
@@ -1418,7 +1383,6 @@ function addNewItem() {
   alert("\u062a\u0645\u062a \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0635\u0646\u0641 \u0628\u0646\u062c\u0627\u062d! \u0644\u0627 \u062a\u0646\u0633\u064e \u0646\u0633\u062e \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0645\u062d\u062f\u062b \u0641\u064a \u0627\u0644\u0623\u0633\u0641\u0644.");
 }
 
-/* ====== وظائف إدارة العروض ====== */
 function addOffer() {
   const title = document.getElementById("offTitle").value.trim();
   const desc = document.getElementById("offDesc").value.trim();
